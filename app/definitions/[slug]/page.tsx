@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { definitionArticles } from "@/lib/generated-articles";
 import { definitions, getDefinition } from "@/lib/definitions";
+import { absoluteSiteUrl } from "@/lib/site-config";
 
 export function generateStaticParams() {
   return definitions.map(({ slug }) => ({ slug }));
@@ -32,12 +33,12 @@ export async function generateMetadata({
   return {
     title: item ? `${item.title}为什么这样定义？` : "未找到定义",
     description: item?.teaser,
-    alternates: item ? { canonical: `/definitions/${item.slug}` } : undefined,
+    alternates: item ? { canonical: absoluteSiteUrl(`/definitions/${item.slug}`) } : undefined,
     openGraph: item ? {
       type: "article",
       title: `${item.title}为什么这样定义？`,
       description: item.teaser,
-      url: `/definitions/${item.slug}`,
+      url: absoluteSiteUrl(`/definitions/${item.slug}`),
       modifiedTime: item.updatedAt,
       section: item.course,
     } : undefined,

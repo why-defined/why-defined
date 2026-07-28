@@ -4,6 +4,8 @@
 
 Why Defined 是一个由社区共同维护的数学定义讲解网站。它不止收录形式化定义，更希望回答：一个数学定义为什么要这样定义？
 
+在线访问：[https://why-defined.github.io/why-defined/](https://why-defined.github.io/why-defined/)
+
 ## 内容结构
 
 每篇定义故事尽量回答：
@@ -55,8 +57,21 @@ cp .env.example .env.local
 
 - `NEXT_PUBLIC_GITHUB_REPO_URL`：真实 GitHub 仓库地址；配置后“编辑本页”和贡献按钮会自动指向仓库。
 - `NEXT_PUBLIC_SITE_URL`：正式站点地址，用于 canonical URL、站点地图和 robots.txt。
+- `NEXT_PUBLIC_BASE_PATH`：站点位于域名子路径时使用；本地开发通常留空。
 
 未配置 GitHub 地址时，相关入口会回到站内贡献指南，不会跳转到无意义的占位仓库。
+
+## 部署
+
+推送到 `main` 后，[GitHub Actions](./.github/workflows/pages.yml) 会构建静态站点并部署到 GitHub Pages。也可以在本地复现 Pages 构建：
+
+```bash
+STATIC_EXPORT=true \
+NEXT_PUBLIC_BASE_PATH=/why-defined \
+NEXT_PUBLIC_SITE_URL=https://why-defined.github.io/why-defined \
+NEXT_PUBLIC_GITHUB_REPO_URL=https://github.com/why-defined/why-defined \
+npm run build:pages
+```
 
 ## 参与共建
 
