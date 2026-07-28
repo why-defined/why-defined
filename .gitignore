@@ -1,0 +1,41 @@
+# dependencies
+/node_modules
+
+# next
+/.next/
+/.vinext/
+/out/
+
+# production
+/build
+/dist
+
+# local
+.DS_Store
+Thumbs.db
+*.pem
+
+# debug
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# test output
+/coverage/
+
+# editors
+/.idea/
+/.vscode/
+
+# local agent and hosting state
+/.agents/
+/.codex/
+/.openai/
+
+# env
+.env*
+!.env.example
+
+# typescript
+*.tsbuildinfo

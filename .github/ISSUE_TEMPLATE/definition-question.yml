@@ -1,0 +1,37 @@
+name: 提出一个定义问题
+description: 留下一个你想弄明白的“为什么”
+title: "[定义问题] "
+labels: ["definition-question"]
+body:
+  - type: input
+    id: definition
+    attributes:
+      label: 定义名称
+      placeholder: 例如：一致连续
+    validations:
+      required: true
+  - type: dropdown
+    id: course
+    attributes:
+      label: 所属课程
+      options:
+        - 数学分析
+        - 线性代数
+        - 概率论
+        - 实变函数
+        - 抽象代数
+        - 拓扑学
+        - 其他
+  - type: textarea
+    id: question
+    attributes:
+      label: 你具体困惑什么？
+      description: 越具体的问题，越容易形成一篇好的定义故事。
+      placeholder: 哪个条件看起来不自然？你原本会怎样定义？
+    validations:
+      required: true
+  - type: textarea
+    id: attempts
+    attributes:
+      label: 你已经想到或查到什么？
+      description: 可选。欢迎附上例子、反例或参考资料。

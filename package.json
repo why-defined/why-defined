@@ -1,0 +1,47 @@
+{
+  "name": "why-defined",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "content:build": "node scripts/build-content.mjs",
+    "predev": "npm run content:build",
+    "dev": "vinext dev",
+    "prebuild": "npm run content:build",
+    "build": "vinext build",
+    "start": "vinext start",
+    "precheck": "npm run content:build",
+    "check": "vinext check",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run content:build && npm run typecheck && npm run check && npm run build"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "katex": "^0.18.1",
+    "lucide-react": "^0.468.0",
+    "next": "^16.2.12",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-markdown": "^10.1.0",
+    "react-server-dom-webpack": "^19.2.8",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "vinext": "^1.0.0-beta.4",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.4",
+    "@vitejs/plugin-rsc": "^0.5.32",
+    "typescript": "^5.7.0",
+    "vite": "^8.1.5"
+  },
+  "overrides": {
+    "postcss": "^8.5.18",
+    "sharp": "^0.35.0"
+  }
+}

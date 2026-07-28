@@ -1,0 +1,126 @@
+---
+slug: uniform-continuity
+title: 一致连续
+enTitle: Uniform continuity
+course: 数学分析
+courseKey: analysis
+stage: 进阶
+teaser: 当 δ 不能随着位置偷偷改变，我们究竟换来了什么？答案与全局误差控制和极限交换有关。
+symbol: δ
+accent: amber
+status: 完整
+questions:
+  - “一致”究竟一致在哪里？
+  - 普通连续为什么还不够？
+prerequisites:
+  - 连续性
+  - 函数的极限
+related:
+  - continuity
+  - limit
+updatedAt: "2026-07-28"
+---
+
+## 问题从哪里来
+
+连续函数在每个点附近都能控制误差，但控制范围可以随位置变化。对
+
+$$
+f(x)=\frac1x,\qquad x\in(0,1),
+$$
+
+每个固定 $a>0$ 都连续；然而越靠近 $0$，函数越陡，同样的输入误差会造成越来越大的输出变化。不存在一个统一步长能在整个区间上保证相同精度。
+
+当我们要比较任意两点、把函数延拓到边界、或者保证函数把柯西列仍送到柯西列时，“每一点各有办法”不够。我们需要一份能覆盖整个定义域的共同误差方案。
+
+## 直觉想抓住什么
+
+普通连续的逻辑顺序是：先固定位置 $a$，再根据 $a$ 和精度 $\varepsilon$ 选择 $\delta$。一致连续把位置的选择推迟：
+
+$$
+\text{先给 }\varepsilon
+\ \longrightarrow\
+\text{选一个共同的 }\delta
+\ \longrightarrow\
+\text{它对所有 }x,y\text{ 同时有效}.
+$$
+
+“一致”指的不是函数变化速度处处相同，而是控制输入误差的规则不需要知道你位于定义域的哪个位置。
+
+## 正式定义
+
+设 $f:D\to\mathbb R$。如果对任意 $\varepsilon>0$，都存在 $\delta>0$，使得对所有 $x,y\in D$，
+
+$$
+|x-y|<\delta
+\quad\Longrightarrow\quad
+|f(x)-f(y)|<\varepsilon,
+$$
+
+则称 $f$ 在 $D$ 上一致连续。
+
+量词顺序是
+
+$$
+\forall\varepsilon>0,\ \exists\delta>0,\ \forall x,y\in D.
+$$
+
+与逐点连续相比，$\delta$ 不允许依赖某个预先固定的基点。
+
+## 条件为何不能少
+
+**同时量化 $x$ 与 $y$**，让定义比较定义域中任意一对足够接近的点，而不是围绕某个已经选定的中心。
+
+**$\delta$ 出现在 $x,y$ 之前**，保证它是一条全局规则。量词若改为“对每个 $x$ 存在 $\delta_x$”，就退回普通连续。
+
+**$\delta$ 仍可依赖 $\varepsilon$。** 精度要求越高，输入范围自然可以缩小；一致性要求的是不依赖位置，而不是所有精度共用同一个范围。
+
+**定义使用点之间的距离**，所以它属于度量或一致结构的概念。一般拓扑只记录开集，未必能比较“同样接近”的程度。
+
+## 去掉条件会怎样
+
+对 $f(x)=1/x$，取
+
+$$
+x_n=\frac1n,\qquad y_n=\frac1{n+1}.
+$$
+
+虽然
+
+$$
+|x_n-y_n|=\frac1{n(n+1)}\to0,
+$$
+
+但
+
+$$
+|f(x_n)-f(y_n)|=1.
+$$
+
+因此无论选择多小的统一 $\delta$，靠近 $0$ 时总能找到输入距离更小、输出却相差 $1$ 的点。函数逐点连续但不一致连续。
+
+一个过强的自然方案是要求存在常数 $L$，使
+
+$$
+|f(x)-f(y)|\le L|x-y|.
+$$
+
+这是 Lipschitz 连续，确实蕴含一致连续，却会排除 $f(x)=\sqrt{x}$ 在 $[0,1]$ 上这样的正常例子。它一致连续，但靠近 $0$ 时不存在全局有限斜率上界。
+
+## 它开启了什么
+
+一致连续函数把柯西列映成柯西列。于是它能从稠密子集唯一延拓到完备化，也能在缺失边界点处保持良好极限。
+
+Heine–Cantor 定理说明：紧致度量空间上的连续函数自动一致连续。紧致性把无数局部控制压缩成有限覆盖，再从有限多个 $\delta$ 中取最小值。这是“局部性质如何升级为全局性质”的经典范例。
+
+一致连续还保证区间上的黎曼积分和数值逼近具有稳定误差控制，并在函数空间、逼近论和微分方程中反复出现。
+
+## 历史与参考
+
+一致连续随着十九世纪分析学对函数列、极限交换和全局误差估计的研究逐渐明确。它与逐点连续的区别，本质上是量词顺序的区别；这种区别后来也出现在点态收敛与一致收敛等概念中。
+
+进一步阅读：
+
+- Stephen Abbott, *Understanding Analysis*, Section 4.4.
+- Walter Rudin, *Principles of Mathematical Analysis*, Chapter 4.
+- John B. Conway, *A Course in Functional Analysis*, introductory metric-space sections.
