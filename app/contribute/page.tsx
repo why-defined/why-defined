@@ -13,12 +13,12 @@ import {
 import { RepositoryLink } from "@/components/repository-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { siteConfig } from "@/lib/site-config";
+import { absoluteSiteUrl, siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "参与共建",
   description: "从一个问题、一条反例或一次校对开始，共同完善数学定义故事库。",
-  alternates: { canonical: "/contribute" },
+  alternates: { canonical: absoluteSiteUrl("/contribute") },
 };
 
 const contributionPaths = [
